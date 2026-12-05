@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinjaman 70 Hari</title>
+<meta name="theme-color" content="#0b4f52">
+<meta name="description" content="Simulasi, jadwal angsuran, dan penilaian kelayakan pinjaman 70 hari.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pinjaman 70 Hari">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<style>
+:root{--bg:#f3f5f1;--card:#fff;--ink:#1c2a25;--pine:#0e5a47;--mut:#66746d;--line:#dfe5df;--amb:#8a5200;--ambbg:#fff1d6;--red:#a8321f;--redbg:#fbe5e1;--okbg:#e0f1ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Roboto,system-ui,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:19px;margin:0}h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.lbl,.mut{color:var(--mut);font-size:13px}
+.big{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px;line-height:1.15;color:var(--pine)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.tabs{display:flex;gap:6px;margin:12px 0}
+.tab{flex:1;padding:10px 4px;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:14px;color:var(--mut)}
+.tab.on{background:var(--pine);color:#fff;border-color:var(--pine);font-weight:600}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+input,select{width:100%;padding:11px;border:1px solid #c9d2cb;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.b{padding:11px 14px;border:0;border-radius:8px;background:var(--pine);color:#fff;font:inherit;font-weight:600;width:100%;margin-top:10px}
+button.b.s{background:#fff;color:var(--pine);border:1px solid var(--pine)}
+button.b.r{background:#fff;color:var(--red);border:1px solid #e3b4ab}
+button.b:disabled{opacity:.4}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.btns .full{grid-column:1/-1}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.pill.ok{background:var(--okbg);color:var(--pine)}.pill.warn{background:var(--ambbg);color:var(--amb)}.pill.bad{background:var(--redbg);color:var(--red)}
+.note{font-size:13px;margin:8px 0 0}.note.bad{color:var(--red)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--pine)}
+.bar.two i{background:var(--pine)}.bar.two{background:#e3a63b}
+.sc{overflow-x:auto;margin:0 -4px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+tr.dn td{color:#98a49d}tr.nx td{background:var(--ambbg);font-weight:600}
+tr.sel td{background:var(--okbg);font-weight:600}tr[data-m]{cursor:pointer}
+details{margin-top:10px;font-size:14px}summary{color:var(--pine);font-weight:600;padding:4px 0}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+#lock{max-width:420px;margin:0 auto;padding:28px 18px}
+.devid{font:700 26px/1.2 ui-monospace,Consolas,monospace;letter-spacing:2px;text-align:center;padding:16px 8px;background:var(--okbg);border-radius:10px;color:var(--pine);margin:8px 0 0}
+.code{letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.tab{font-size:13px;padding:9px 2px;line-height:1.2}
+tr.pd td{color:var(--red);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--mut)}
+.dot.ok{background:var(--pine)}.dot.warn{background:#d9901a}.dot.bad{background:var(--red)}
+.ck{display:flex;gap:10px;align-items:center;margin:10px 0}.ck input{width:20px;height:20px;flex:none}
+.ico{width:72px;height:72px;border-radius:16px;display:block;margin:0 auto 10px;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ico.sm{width:40px;height:40px;border-radius:10px;margin:0;flex:none}
+textarea{width:100%;padding:11px;border:1px solid #c9d2cb;border-radius:8px;font:12.5px/1.4 ui-monospace,Consolas,monospace;background:#fff;color:var(--ink);resize:vertical;word-break:break-all}
+textarea:focus{outline:2px solid var(--pine);outline-offset:1px}
+#adm{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto}
+.ok{color:var(--pine);font-size:14px;margin-top:8px}
+.il{border-top:1px solid var(--line);padding:9px 0;font-size:14px}.il:first-child{border-top:0}
+</style></head><body>
+
+<div id="lock" hidden>
+ <img class="ico" id="lockIco" src="icon-192.png" alt="" draggable="false">
+ <h1 style="text-align:center">Pinjaman 70 Hari</h1>
+ <p class="sub" style="text-align:center">Aplikasi ini terkunci. Kirim ID perangkat di bawah ini ke pengurus atau penjual untuk mendapatkan kode lisensi.</p>
+ <div class="lbl" style="margin-top:18px">ID perangkat Anda</div>
+ <div class="devid" id="devId"></div>
+ <div class="btns"><button class="b s" id="cpId">Salin ID</button><button class="b s" id="waId">Kirim lewat WhatsApp</button></div>
+ <label for="kIn">Kode lisensi</label>
+ <textarea id="kIn" rows="4" placeholder="Tempel kode lisensi di sini (diawali L1.)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+ <input type="file" id="kFile" accept=".txt,.lisensi,text/plain" hidden>
+ <button class="b s" id="kUp">Atau unggah file lisensi</button>
+ <div class="err" id="kErr"></div>
+ <button class="b" id="kGo">Aktifkan aplikasi</button>
+ <p class="sub" style="margin-top:18px">Jangan hapus data peramban (browser) atau cache, karena ID perangkat akan berubah dan lisensi harus diminta ulang.</p>
+</div>
+
+<div id="app" class="wrap" hidden>
+ <div style="display:flex;align-items:center;gap:10px"><img class="ico sm" id="appIco" src="icon-192.png" alt="" draggable="false"><h1>Pinjaman 70 Hari</h1></div>
+ <div class="sub" id="hName">Koperasi</div>
+ <div class="tabs">
+  <button class="tab on" data-t="pin">Pinjaman saya</button>
+  <button class="tab" data-t="sim">Simulasi baru</button>
+  <button class="tab" data-t="svy">Survei kelayakan</button>
+  <button class="tab" data-t="set">Pengaturan</button>
+ </div>
+
+ <section id="p_pin">
+  <div id="loanList">
+   <button class="b" id="lAdd">+ Tambah konsumen</button>
+   <input id="lQ" placeholder="Cari nama konsumen" style="margin-top:12px">
+   <div class="sub" id="lCnt" style="margin-top:8px"></div>
+   <div id="lItems"></div>
+  </div>
+  <div id="loanForm" class="card" hidden>
+   <h2 id="fTitle">Tambah konsumen baru</h2>
+   <p class="sub" style="margin:0">Ketentuan tetap: 70 hari, bunga 30% flat, angsuran tiap 7 hari (10 kali). Data hanya tersimpan di HP ini.</p>
+   <label for="lN">Nama konsumen</label><input id="lN" autocomplete="off">
+   <label for="lP">Pokok pinjaman (Rp)</label><input id="lP" type="number" inputmode="numeric" min="0">
+   <div class="g2"><div><label for="lD">Tanggal pencairan</label><input id="lD" type="date"></div>
+   <div><label for="lPd">Angsuran sudah dibayar (kali)</label><input id="lPd" type="number" inputmode="numeric" min="0" value="0"></div></div>
+   <div class="err" id="lErr"></div>
+   <div class="btns"><button class="b" id="lSave">Simpan</button><button class="b s" id="lCancel">Batal</button></div>
+  </div>
+  <div id="loanView" hidden>
+   <button class="b s" id="bBack" style="margin:0 0 4px">← Daftar konsumen</button>
+   <div id="lvA"></div>
+   <div class="btns">
+    <button class="b full" id="bPay">Tandai angsuran berikutnya sudah dibayar</button>
+    <button class="b s" id="bUndo">Batalkan terakhir</button>
+    <button class="b s" id="bWa">Kirim ke WhatsApp</button>
+    <button class="b s" id="bEdit">Ubah data</button>
+    <button class="b r" id="bDel">Hapus data</button>
+   </div>
+   <div id="lvB"></div>
+   <p class="sub">Hitungan ini mengikuti data yang diisi. Jika berbeda dengan buku koperasi, buku koperasi yang berlaku. Denda keterlambatan mengikuti aturan koperasi.</p>
+  </div>
+ </section>
+
+ <section id="p_sim" hidden>
+  <div class="card">
+   <h2>Simulasi pengajuan pinjaman baru</h2>
+   <div class="row" style="border:0"><span class="mut">Ketentuan</span><b>70 hari · angsuran tiap 7 hari (10x) · bunga 30% flat · admin 5%</b></div>
+   <label for="sP">Jumlah pinjaman (Rp)</label><input id="sP" type="number" inputmode="numeric" min="0" value="1000000">
+   <div class="sub" id="sPh"></div>
+  </div>
+  <div id="sOut"></div>
+  <button class="b s" id="sWa" hidden>Kirim hasil simulasi ke WhatsApp</button>
+  <p class="sub">Ini hanya simulasi. Persetujuan dan biaya akhir mengikuti keputusan pengurus koperasi.</p>
+ </section>
+
+ <section id="p_svy" hidden>
+  <div class="card">
+   <h2>Survei kelayakan calon nasabah</h2>
+   <p class="sub" style="margin:0">Isi dari wawancara dan kunjungan ke tempat usaha. Penilaian khusus pinjaman 70 hari dengan angsuran tiap 7 hari. Tanyakan omzet rata-rata, bukan hari terbaik.</p>
+   <label for="kN">Nama calon nasabah</label><input id="kN" autocomplete="off">
+   <label for="kU">Jenis usaha / sumber penghasilan</label><input id="kU" autocomplete="off" placeholder="mis. warung kopi, jual sayur">
+   <div class="g2"><div><label for="kP">Pinjaman diajukan (Rp)</label><input id="kP" type="number" inputmode="numeric" min="0"></div>
+   <div><label for="kL">Lama usaha (bulan)</label><input id="kL" type="number" inputmode="numeric" min="0"></div></div>
+   <div class="g2"><div><label for="kH">Hari buka per minggu</label><select id="kH"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option></select></div>
+   <div><label for="kO">Omzet per hari buka (Rp)</label><input id="kO" type="number" inputmode="numeric" min="0"></div></div>
+   <div class="g2"><div><label for="kB">Biaya usaha per hari buka (Rp)</label><input id="kB" type="number" inputmode="numeric" min="0"></div>
+   <div><label for="kR">Belanja rumah tangga per hari (Rp)</label><input id="kR" type="number" inputmode="numeric" min="0"></div></div>
+   <label for="kC">Cicilan / utang lain per hari (Rp)</label><input id="kC" type="number" inputmode="numeric" min="0" placeholder="0">
+   <div class="g2"><div><label for="kRw">Riwayat pinjaman</label><select id="kRw"><option value="baru">Belum pernah pinjam</option><option value="lancar">Pernah, lancar</option><option value="telat">Pernah telat bayar</option><option value="macet">Pernah macet</option></select></div>
+   <div><label for="kTt">Tempat tinggal</label><select id="kTt"><option value="milik">Milik sendiri</option><option value="keluarga">Rumah keluarga</option><option value="sewa">Sewa / kontrak</option></select></div></div>
+   <div class="ck"><input type="checkbox" id="kV1"><label for="kV1" style="margin:0;font-size:15px;color:var(--ink)">Tempat usaha sudah dikunjungi</label></div>
+   <div class="ck"><input type="checkbox" id="kV2"><label for="kV2" style="margin:0;font-size:15px;color:var(--ink)">KTP dan KK lengkap</label></div>
+   <div class="ck"><input type="checkbox" id="kV3"><label for="kV3" style="margin:0;font-size:15px;color:var(--ink)">Ada penjamin yang bisa dihubungi</label></div>
+  </div>
+  <div id="kOut"></div>
+  <div class="btns"><button class="b" id="kSave" hidden>Simpan hasil survei</button><button class="b s" id="kLoan" hidden>Jadikan konsumen</button><button class="b s full" id="kNew">Survei baru (kosongkan)</button></div>
+  <div class="card"><h2>Survei tersimpan</h2><div id="kList"></div></div>
+ </section>
+
+ <section id="p_set" hidden>
+  <div class="card">
+   <h2>Pengaturan</h2>
+   <label for="cK">Nama koperasi</label><input id="cK" autocomplete="off">
+   <button class="b" id="cSave">Simpan pengaturan</button>
+   <div class="btns" style="margin-top:6px"><button class="b s" id="cBk">Unduh cadangan konsumen</button><button class="b s" id="cRs">Pulihkan cadangan</button></div>
+   <input type="file" id="cFl" accept=".txt,.json" hidden>
+   <p class="sub">Unduh cadangan secara berkala agar data konsumen aman jika data peramban terhapus.</p>
+   <div class="row" style="margin-top:6px"><span class="mut">ID perangkat</span><b id="cId"></b></div>
+   <div class="row"><span class="mut">Status</span><span class="pill ok">Aktif</span></div>
+  </div>
+ </section>
+</div>
+
+<div id="adm" hidden><div class="wrap">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1>Penerbit lisensi</h1><button class="b s" id="admX" style="width:auto;margin:0;padding:8px 16px">Tutup</button></div>
+ <p class="sub">Halaman ini hanya untuk Anda. Kunci privat tidak disimpan di HP; unggah lagi setiap kali halaman ini dibuka.</p>
+ <div class="card"><h2>1. Kunci privat</h2>
+  <input type="file" id="admKey" accept=".json,.pem,.txt,application/json,text/plain">
+  <div class="note" id="admKs"></div></div>
+ <div class="card" id="admForm" hidden><h2>2. Buat lisensi</h2>
+  <label for="admId">ID perangkat konsumen</label>
+  <input id="admId" placeholder="KH-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <label for="admNm">Nama konsumen (opsional, hanya untuk catatan)</label>
+  <input id="admNm" autocomplete="off">
+  <div class="err" id="admErr"></div>
+  <button class="b" id="admGo">Buat kode lisensi</button>
+  <div id="admOut" hidden style="margin-top:12px">
+   <div class="lbl" id="admWho"></div>
+   <textarea id="admCode" rows="4" readonly></textarea>
+   <div class="btns"><button class="b s" id="admCp">Salin kode</button><button class="b s" id="admWa">Kirim lewat WhatsApp</button><button class="b s full" id="admDl">Simpan sebagai file</button></div>
+  </div></div>
+ <div class="card"><h2>Lisensi yang sudah dibuat</h2><div id="admList" class="sub">Belum ada.</div></div>
+ <details class="card"><summary>Buat pasangan kunci baru (lanjutan)</summary>
+  <p class="sub">Dipakai bila Anda ingin kunci privat yang tidak pernah dikirim ke siapa pun. File kunci privat akan diunduh ke HP ini. Kunci publik yang tampil harus dipasang ke aplikasi oleh pembuat aplikasi; sebelum itu kunci baru belum berlaku.</p>
+  <button class="b s" id="kgGo">Buat kunci baru</button>
+  <div id="kgOut" hidden><label>Kunci publik (kirim ini ke pembuat aplikasi)</label><textarea id="kgPub" rows="2" readonly></textarea></div>
+ </details>
+</div></div>
+
+<script>
+const HARI=70,JEDA=7,TENOR=HARI/JEDA,BUNGA=30,ADMIN=5; // ketentuan tetap: total hari, jarak antar angsuran (hari), jumlah angsuran (TENOR=10), % bunga flat total, % biaya admin
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',APP='pinjaman-70-hari',mem={};
+const $=i=>document.getElementById(i);
+const G=(k,d)=>{try{const v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:d};
+const S=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const norm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const fd=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const wa=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+function cp(t,b){const o=b.textContent,ok=()=>{b.textContent='Tersalin';setTimeout(()=>b.textContent=o,1400)};
+ const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+
+/* ===== lisensi (Ed25519) ===== */
+/* ===== Ed25519 (BigInt, RFC 8032) — verifikasi & tanda tangan tanpa pustaka luar ===== */
+const ED=(()=>{
+const P=2n**255n-19n,Q=2n**252n+27742317777372353535851937790883648493n;
+const mod=(a,m=P)=>{const r=a%m;return r>=0n?r:r+m};
+const pw=(b,e,m=P)=>{let r=1n;b=mod(b,m);while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+const inv=a=>pw(a,P-2n);
+const D=mod(-121665n*inv(121666n)),I=pw(2n,(P-1n)/4n);
+function rx(y,s){if(y>=P)return null;const x2=mod((y*y-1n)*inv(D*y*y+1n));if(x2===0n)return s?null:0n;
+ let x=pw(x2,(P+3n)/8n);if(mod(x*x-x2)!==0n)x=mod(x*I);if(mod(x*x-x2)!==0n)return null;
+ if((x&1n)!==BigInt(s))x=P-x;return x}
+const GY=mod(4n*inv(5n)),GX=rx(GY,0),G=[GX,GY,1n,mod(GX*GY)];
+function add(p,q){const A=mod((p[1]-p[0])*(q[1]-q[0])),B=mod((p[1]+p[0])*(q[1]+q[0])),C=mod(2n*p[3]*q[3]*D),E2=mod(2n*p[2]*q[2]),
+ E=B-A,F=E2-C,H2=E2+C,Hh=B+A;return[mod(E*F),mod(H2*Hh),mod(F*H2),mod(E*Hh)]}
+function mul(s,p){let q=[0n,1n,1n,0n];while(s>0n){if(s&1n)q=add(q,p);p=add(p,p);s>>=1n}return q}
+const eq=(p,q)=>mod(p[0]*q[2]-q[0]*p[2])===0n&&mod(p[1]*q[2]-q[1]*p[2])===0n;
+const n2b=(n,l)=>{const o=new Uint8Array(l);for(let i=0;i<l;i++){o[i]=Number(n&255n);n>>=8n}return o};
+const b2n=b=>{let n=0n;for(let i=b.length-1;i>=0;i--)n=(n<<8n)|BigInt(b[i]);return n};
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let k=0;for(const x of a){o.set(x,k);k+=x.length}return o};
+const sha=async d=>new Uint8Array(await crypto.subtle.digest('SHA-512',d));
+function enc(p){const z=inv(p[2]),x=mod(p[0]*z),y=mod(p[1]*z);return n2b(y|((x&1n)<<255n),32)}
+function dec(b){if(b.length!==32)return null;const n=b2n(b),s=Number(n>>255n),y=n&((1n<<255n)-1n),x=rx(y,s);return x===null?null:[x,y,1n,mod(x*y)]}
+const clamp=h=>{let a=b2n(h.slice(0,32));a&=(1n<<254n)-8n;a|=1n<<254n;return a};
+async function pub(seed){return enc(mul(clamp(await sha(seed)),G))}
+async function sign(seed,msg){const h=await sha(seed),a=clamp(h),A=enc(mul(a,G)),
+ r=mod(b2n(await sha(cat(h.slice(32),msg))),Q),R=enc(mul(r,G)),k=mod(b2n(await sha(cat(R,A,msg))),Q);
+ return cat(R,n2b(mod(r+k*a,Q),32))}
+async function verify(sig,msg,pk){if(sig.length!==64||pk.length!==32)return false;const A=dec(pk),R=dec(sig.slice(0,32));if(!A||!R)return false;
+ const s=b2n(sig.slice(32));if(s>=Q)return false;const k=mod(b2n(await sha(cat(sig.slice(0,32),pk,msg))),Q);
+ return eq(mul(s,G),add(R,mul(k,A)))}
+const b64u=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+return{pub,sign,verify,b64u,unb64u}})();
+
+const PUBKEY='w5Vl3GWcz8VAoTwOez030MiU22RAU5eNJSx5dkNRKQ0';
+const te=new TextEncoder(),lmsg=id=>te.encode(APP+'|'+norm(id)),cleanLic=s=>String(s).replace(/\s+/g,'');
+async function licOk(id,lic){try{lic=cleanLic(lic);if(lic.slice(0,3)!=='L1.')return false;return await ED.verify(ED.unb64u(lic.slice(3)),lmsg(id),ED.unb64u(PUBKEY))}catch(e){return false}}
+function newId(){const r=new Uint8Array(8);crypto.getRandomValues(r);let s='';for(const x of r)s+=AL[x&31];return'KH-'+s.slice(0,4)+'-'+s.slice(4)}
+function fmtId(s){const k=norm(s);if(k.length!==10||k.slice(0,2)!=='KH')return null;for(const c of k.slice(2))if(!AL.includes(c))return null;return'KH-'+k.slice(2,6)+'-'+k.slice(6)}
+let dev=G('kh_dev',null);if(!dev){dev=newId();S('kh_dev',dev)}
+$('devId').textContent=dev;$('cId').textContent=dev;
+$('cpId').onclick=e=>cp(dev,e.target);
+$('waId').onclick=()=>wa('Halo, mohon kode lisensi aplikasi Pinjaman 70 Hari. ID perangkat saya: '+dev);
+async function tryAct(){const lic=cleanLic($('kIn').value);if(!lic){$('kErr').textContent='Tempel kode lisensi dulu.';return}
+ if(await licOk(dev,lic)){S('kh_lic',lic);$('kErr').textContent='';boot()}else $('kErr').textContent='Kode tidak cocok dengan ID perangkat ini. Pastikan kode disalin utuh, atau minta kode baru.'}
+$('kGo').onclick=tryAct;
+$('kUp').onclick=()=>$('kFile').click();
+$('kFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('kIn').value=String(r.result).trim();tryAct()};r.readAsText(f);e.target.value=''};
+async function boot(){const l=G('kh_lic','');const on=!!l&&await licOk(dev,l);$('lock').hidden=on;$('app').hidden=!on;if(on)init()}
+
+/* ===== halaman penerbit (ketuk ikon 7 kali) ===== */
+function tap7(el,fn){let n=0,t=0;el.addEventListener('click',()=>{const now=Date.now();n=now-t>1500?1:n+1;t=now;if(n>=7){n=0;fn()}})}
+let admSeed=null,lastCode='',lastId='';
+function parseKey(txt){txt=txt.trim();let sd;
+ if(txt.includes('BEGIN PRIVATE KEY')){const b=Uint8Array.from(atob(txt.replace(/-----[^-]+-----/g,'').replace(/\s+/g,'')),c=>c.charCodeAt(0));sd=b.slice(b.length-32)}
+ else{const j=JSON.parse(txt);if(!j.d||(j.crv&&j.crv!=='Ed25519'))throw 0;sd=ED.unb64u(j.d)}
+ if(sd.length!==32)throw 0;return sd}
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function admList(){const L=G('kh_issued',[]);$('admList').innerHTML=L.length?L.map((x,i)=>`<div class="il" data-i="${i}" style="cursor:pointer"><b>${esc(x.n||'Tanpa nama')}</b> · ${esc(x.id)}<br><span class="mut">${esc(x.t)} · ketuk untuk menampilkan kode</span></div>`).join(''):'Belum ada.'}
+function admShow(id,code,nm){lastCode=code;lastId=id;$('admWho').textContent=(nm?nm+' · ':'')+id;$('admCode').value=code;$('admOut').hidden=false}
+function openAdm(){$('adm').hidden=false;admList()}
+tap7($('lockIco'),openAdm);tap7($('appIco'),openAdm);
+$('admX').onclick=()=>{$('adm').hidden=true;admSeed=null;$('admKs').textContent='';$('admKey').value='';$('admForm').hidden=true;$('admOut').hidden=true;$('admErr').textContent=''};
+$('admKey').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{
+ admSeed=null;$('admForm').hidden=true;$('admKs').className='note';
+ try{const sd=parseKey(String(r.result));const pk=ED.b64u(await ED.pub(sd));
+  if(pk===PUBKEY){admSeed=sd;$('admKs').className='ok';$('admKs').textContent='Kunci cocok dengan aplikasi ini.';$('admForm').hidden=false}
+  else{$('admKs').className='note bad';$('admKs').textContent='Kunci ini TIDAK cocok dengan aplikasi. Lisensi yang dibuat tidak akan berlaku. Pakai file kunci yang benar.'}
+ }catch(x){$('admKs').className='note bad';$('admKs').textContent='File kunci tidak bisa dibaca. Pakai file kunci privat (.json atau .pem).'}};
+ r.readAsText(f)};
+$('admGo').onclick=async()=>{const id=fmtId($('admId').value);if(!id){$('admErr').textContent='ID perangkat tidak valid. Bentuknya KH-XXXX-XXXX.';return}
+ if(!admSeed){$('admErr').textContent='Unggah kunci privat dulu.';return}
+ $('admErr').textContent='';const code='L1.'+ED.b64u(await ED.sign(admSeed,lmsg(id))),nm=$('admNm').value.trim();
+ const L=G('kh_issued',[]).filter(x=>x.id!==id);L.unshift({id,n:nm,t:iso(new Date()),c:code});S('kh_issued',L);admList();admShow(id,code,nm)};
+$('admList').onclick=e=>{const d=e.target.closest('.il');if(!d)return;const x=G('kh_issued',[])[+d.dataset.i];if(x){$('admForm').hidden=!admSeed;admShow(x.id,x.c,x.n);$('admOut').scrollIntoView({behavior:'smooth'})}};
+$('admCp').onclick=e=>cp(lastCode,e.target);
+$('admWa').onclick=()=>wa('Kode lisensi aplikasi Pinjaman 70 Hari untuk ID '+lastId+':\n'+lastCode);
+$('admDl').onclick=()=>dl('lisensi-'+lastId+'.txt',lastCode);
+$('kgGo').onclick=async()=>{const sd=crypto.getRandomValues(new Uint8Array(32)),pk=ED.b64u(await ED.pub(sd));
+ dl('KUNCI-PRIVAT-BARU.json',JSON.stringify({kty:'OKP',crv:'Ed25519',d:ED.b64u(sd),x:pk}));$('kgPub').value=pk;$('kgOut').hidden=false};
+
+/* ===== hitung: flat, 70 hari, angsuran tiap 7 hari (10 kali) ===== */
+function sched(P){const bgT=Math.round(P*BUNGA/100),rows=[];let sisa=P,bgS=0;
+ for(let k=1;k<=TENOR;k++){let pok=Math.round(P/TENOR),bg=Math.round(bgT/TENOR);if(k===TENOR){pok=sisa;bg=bgT-bgS}
+  sisa-=pok;bgS+=bg;rows.push({k,pok,bg,tot:pok+bg,sisa})}return rows}
+function addD(s,k){const x=new Date(s+'T00:00:00');x.setDate(x.getDate()+k);return x}
+let cfg,loans=G('kh70_loans',[]),mode='list',curId=null,lastSim='';
+const saveL=()=>S('kh70_loans',loans);
+const newLid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ===== konsumen & pinjaman ===== */
+function calc(L){const rows=sched(L.P).map(x=>({...x,due:addD(L.d,x.k*JEDA)})),paid=L.paid,done=paid>=TENOR,today=new Date();today.setHours(0,0,0,0);
+ const od=rows.slice(paid).filter(x=>x.due<today);
+ return{rows,paid,done,sisaP:done?0:paid?rows[paid-1].sisa:L.P,sisaT:rows.slice(paid).reduce((a,x)=>a+x.tot,0),
+  late:od.length,tung:od.reduce((a,x)=>a+x.tot,0),nx:done?null:rows[paid],df:done?null:Math.round((rows[paid].due-today)/864e5)}}
+const stat=df=>df<0?['bad',`Terlambat ${-df} hari`]:df===0?['warn','Jatuh tempo hari ini']:df===1?['warn','Besok']:['ok',`${df} hari lagi`];
+function renderPin(){
+ $('loanList').hidden=mode!=='list';$('loanForm').hidden=mode!=='form';$('loanView').hidden=mode!=='detail';
+ if(mode==='list')renderList();else if(mode==='form')renderForm();else renderDetail()}
+function renderList(){
+ const q=$('lQ').value.trim().toLowerCase(),all=loans.map(L=>({L,c:calc(L)}));
+ $('lCnt').textContent=`${loans.length} konsumen · total sisa pokok ${rp(all.reduce((a,x)=>a+x.c.sisaP,0))}`;
+ const v=all.filter(x=>!q||x.L.nama.toLowerCase().includes(q)).sort((a,b)=>(a.c.done-b.c.done)||((a.c.df||0)-(b.c.df||0)));
+ $('lItems').innerHTML=v.length?v.map(({L,c})=>{const s=c.done?['ok','Lunas']:stat(c.df);
+  return`<div class="card" data-id="${L.id}" style="cursor:pointer"><div class="row" style="border:0;padding:0"><b>${esc(L.nama||'Tanpa nama')}</b><span class="pill ${s[0]}">${s[1]}</span></div>
+  <div class="mut">Sisa pokok ${rp(c.sisaP)}${c.done?'':` · angsuran ke-${c.paid+1}: ${rp(c.nx.tot)}`}</div></div>`}).join('')
+  :`<div class="card mut">${loans.length?'Tidak ada konsumen yang cocok.':'Belum ada konsumen. Ketuk "Tambah konsumen" untuk mulai.'}</div>`}
+function renderForm(){
+ const L=loans.find(x=>x.id===curId),v=L||{nama:'',P:'',d:iso(new Date()),paid:0,...(prefill||{})};prefill=null;
+ $('fTitle').textContent=L?'Ubah data konsumen':'Tambah konsumen baru';
+ $('lN').value=v.nama;$('lP').value=v.P;$('lD').value=v.d;$('lPd').value=v.paid;$('lErr').textContent=''}
+function renderDetail(){
+ const L=loans.find(x=>x.id===curId);if(!L){mode='list';renderPin();return}
+ const c=calc(L),{rows,paid,done,sisaP,sisaT,late,tung}=c;let nx;
+ if(done)nx='<span class="pill ok">Pinjaman lunas</span>';
+ else{const x=c.nx,s=stat(c.df);
+  nx=`<div class="row"><span>Angsuran ke-${x.k} dari ${TENOR} (tiap ${JEDA} hari)</span><b>${rp(x.tot)}</b></div>
+  <div class="row"><span class="mut">Pokok ${rp(x.pok)} + bunga ${rp(x.bg)}</span></div>
+  <div class="row"><span>Jatuh tempo ${fd(x.due)}</span><span class="pill ${s[0]}">${s[1]}</span></div>`+
+  (late>1?`<p class="note bad">${late} angsuran lewat jatuh tempo, total tunggakan ${rp(tung)}.</p>`:'')}
+ $('lvA').innerHTML=`<div class="card"><div class="lbl">${esc(L.nama||'Konsumen')} · sisa pokok pinjaman</div><div class="big">${rp(sisaP)}</div>
+  <div class="bar"><i style="width:${Math.round(paid/TENOR*100)}%"></i></div><div class="mut">${paid} dari ${TENOR} angsuran mingguan sudah dibayar</div>
+  <div class="row" style="margin-top:8px"><span>Sisa tagihan (pokok + bunga)</span><b>${rp(sisaT)}</b></div>
+  <div class="row"><span class="mut">Pinjaman ${rp(L.P)} · cair ${fd(new Date(L.d+'T00:00:00'))}</span></div></div>
+  <div class="card"><h2>Angsuran berikutnya</h2>${nx}</div>`;
+ $('lvB').innerHTML=`<div class="card"><h2>Jadwal angsuran (${HARI} hari, ${TENOR}x tiap ${JEDA} hari, bunga ${BUNGA}% flat)</h2><div class="sc"><table><tr><th>Ke-</th><th>Jatuh tempo</th><th>Dibayar</th><th>Pokok</th><th>Bunga</th><th>Total</th><th>Sisa pokok</th></tr>`+
+  rows.map(x=>`<tr class="${x.k<=paid?'pd':x.k===paid+1?'nx':''}"><td>${x.k}${x.k<=paid?' ✓':''}</td><td>${fd(x.due)}</td><td>${payTxt(L,x)}</td><td>${rp(x.pok)}</td><td>${rp(x.bg)}</td><td>${rp(x.tot)}</td><td>${rp(x.sisa)}</td></tr>`).join('')+'</table></div></div>';
+ $('bPay').disabled=done;$('bUndo').disabled=paid===0;
+ window._wa=`Status pinjaman ${L.nama||''}\nSisa pokok: ${rp(sisaP)}\nSisa tagihan: ${rp(sisaT)}\n`+(done?'Pinjaman lunas.':`Angsuran ke-${paid+1}: ${rp(rows[paid].tot)}, jatuh tempo ${fd(rows[paid].due)}`)+(late>1?`\nTunggakan ${late} angsuran: ${rp(tung)}`:'')}
+$('lAdd').onclick=()=>{curId=null;mode='form';renderPin()};
+$('lQ').oninput=renderList;
+$('lItems').onclick=e=>{const c=e.target.closest('[data-id]');if(c){curId=c.dataset.id;mode='detail';renderPin()}};
+$('bBack').onclick=()=>{mode='list';renderPin()};
+$('lCancel').onclick=()=>{mode=curId?'detail':'list';renderPin()};
+$('lSave').onclick=()=>{const o={nama:$('lN').value.trim(),P:+$('lP').value,d:$('lD').value,paid:Math.max(0,Math.round(+$('lPd').value||0))};
+ if(!(o.P>0&&o.d)){$('lErr').textContent='Isi pokok pinjaman dan tanggal pencairan.';return}
+ o.paid=Math.min(o.paid,TENOR);const L=loans.find(x=>x.id===curId);
+ if(L){Object.assign(L,o);fitPays(L);mode='detail'}else{const N={id:newLid(),...o};fitPays(N);loans.push(N);mode='list';$('lQ').value=''}
+ saveL();renderPin()};
+const payTxt=(L,x)=>{if(x.k>L.paid)return'';const py=(L.pays||[])[x.k-1];return py?fd(new Date(py+'T00:00:00'))+(py>iso(x.due)?' (telat)':''):'—'};
+function fitPays(L){L.pays=(L.pays||[]).slice(0,L.paid);while(L.pays.length<L.paid)L.pays.push(null)}
+const adj=d=>{const L=loans.find(x=>x.id===curId);if(!L)return;const n=Math.max(0,Math.min(TENOR,L.paid+d));if(n===L.paid)return;
+ fitPays(L);if(d>0)L.pays.push(iso(new Date()));else L.pays.pop();L.paid=n;saveL();renderPin()};
+$('bPay').onclick=()=>adj(1);$('bUndo').onclick=()=>adj(-1);
+$('bEdit').onclick=()=>{mode='form';renderPin()};
+$('bDel').onclick=()=>{if(confirm('Hapus konsumen ini dari HP?')){loans=loans.filter(x=>x.id!==curId);saveL();curId=null;mode='list';renderPin()}};
+$('bWa').onclick=()=>wa(window._wa);
+$('cBk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:APP,loans,surveys},null,1)],{type:'text/plain'}));a.download='cadangan-pinjaman-70-hari-'+iso(new Date())+'.txt';a.click()};
+$('cRs').onclick=()=>$('cFl').click();
+$('cFl').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.loans))throw 0;if(d.app!==APP){alert('File ini bukan cadangan aplikasi Pinjaman 70 Hari (mungkin dari aplikasi lain). Data tidak diubah.');return}const ids=new Set(loans.map(x=>x.id));let n=0;
+  d.loans.forEach(x=>{if(x&&x.id&&!ids.has(x.id)&&x.P>0&&x.d){const N={id:String(x.id),nama:String(x.nama||''),P:+x.P,d:String(x.d),paid:Math.max(0,Math.min(TENOR,Math.round(+x.paid||0))),pays:Array.isArray(x.pays)?x.pays.map(q=>typeof q==='string'?q:null):[]};fitPays(N);loans.push(N);n++}});
+  const sid=new Set(surveys.map(x=>x.id));(Array.isArray(d.surveys)?d.surveys:[]).forEach(x=>{if(x&&x.id&&x.s&&!sid.has(x.id)){surveys.push(x)}});surveys.sort((a,b)=>b.t-a.t);saveL();saveS();renderPin();renderKList();alert(n+' konsumen ditambahkan dari cadangan.')}catch(x){alert('File cadangan tidak valid.')}};
+ r.readAsText(f);e.target.value=''};
+
+/* ===== simulasi ===== */
+function sim(){
+ const P=+$('sP').value||0;$('sPh').textContent=P?rp(P):'';
+ if(P<=0){$('sOut').innerHTML='<div class="card mut">Isi jumlah pinjaman untuk melihat hitungan.</div>';$('sWa').hidden=true;return}
+ const rows=sched(P),bg=rows.reduce((s,x)=>s+x.bg,0),adm=Math.round(P*ADMIN/100),rec=P-adm,f=rows[0],cost=bg+adm;
+ $('sOut').innerHTML=`<div class="card"><div class="lbl">Angsuran tiap ${JEDA} hari, sebanyak ${TENOR}x (${HARI} hari)</div><div class="big">${rp(f.tot)}</div>
+  <div class="bar two"><i style="width:${Math.round(f.pok/f.tot*100)}%"></i></div><div class="mut">Tiap angsuran: pokok ${rp(f.pok)} (hijau) + bunga ${rp(f.bg)} (kuning)</div></div>
+  <div class="card"><h2>Rincian transparan</h2>
+  <div class="row"><span>Jumlah pinjaman</span><b>${rp(P)}</b></div>
+  <div class="row"><span>Biaya administrasi (${ADMIN}%)</span><b>− ${rp(adm)}</b></div>
+  <div class="row"><span>Dana yang diterima</span><b>${rp(rec)}</b></div>
+  <div class="row"><span>Bunga ${BUNGA}% flat</span><b>${rp(bg)}</b></div>
+  <div class="row"><span>Total yang dibayar (pokok + bunga)</span><b>${rp(P+bg)}</b></div>
+  <div class="row"><span>Total biaya (bunga + admin)</span><b>${rp(cost)} (${(cost/rec*100).toFixed(1)}% dari dana diterima)</b></div></div>
+  <div class="card"><details style="margin:0"><summary>Lihat jadwal ${TENOR} angsuran</summary><div class="sc"><table><tr><th>Ke-</th><th>Pokok</th><th>Bunga</th><th>Total</th><th>Sisa pokok</th></tr>`+
+  rows.map(x=>`<tr><td>${x.k}</td><td>${rp(x.pok)}</td><td>${rp(x.bg)}</td><td>${rp(x.tot)}</td><td>${rp(x.sisa)}</td></tr>`).join('')+'</table></div></details></div>';
+ lastSim=`Simulasi pinjaman ${HARI} hari\nPinjaman: ${rp(P)}, bunga ${BUNGA}% flat, admin ${ADMIN}%\nAngsuran tiap ${JEDA} hari: ${rp(f.tot)}, sebanyak ${TENOR}x\nDana diterima: ${rp(rec)}\nTotal bunga: ${rp(bg)}\nTotal dibayar: ${rp(P+bg)}`;
+ $('sWa').hidden=false}
+$('sP').oninput=sim;$('sWa').onclick=()=>wa(lastSim);
+
+/* ===== survei kelayakan (pinjaman 70 hari) ===== */
+const COV_OK=1.5,COV_MIN=1.2,DSR_MAX=40; // cadangan kemampuan bayar: target aman / batas minimum
+let surveys=G('kh70_surveys',[]),prefill=null,lastAs=null,lastS=null;
+const saveS=()=>S('kh70_surveys',surveys);
+const VL={ok:'Layak',warn:'Layak bersyarat',bad:'Tidak layak'},fx=n=>n.toFixed(1).replace('.',',');
+const EMPTY={nama:'',usaha:'',P:0,lama:0,hari:6,omzet:0,biaya:0,rt:0,cic:0,rw:'baru',tt:'milik',v1:false,v2:false,v3:false};
+function readS(){return{nama:$('kN').value.trim(),usaha:$('kU').value.trim(),P:+$('kP').value||0,lama:+$('kL').value||0,hari:+$('kH').value||6,omzet:+$('kO').value||0,biaya:+$('kB').value||0,rt:+$('kR').value||0,cic:+$('kC').value||0,rw:$('kRw').value,tt:$('kTt').value,v1:$('kV1').checked,v2:$('kV2').checked,v3:$('kV3').checked}}
+function fillS(s){$('kN').value=s.nama;$('kU').value=s.usaha;$('kP').value=s.P||'';$('kL').value=s.lama||'';$('kH').value=s.hari;$('kO').value=s.omzet||'';$('kB').value=s.biaya||'';$('kR').value=s.rt||'';$('kC').value=s.cic||'';$('kRw').value=s.rw;$('kTt').value=s.tt;$('kV1').checked=s.v1;$('kV2').checked=s.v2;$('kV3').checked=s.v3;svyRender();window.scrollTo(0,0)}
+function assess(s){
+ const a=sched(s.P)[0].tot,aD=a/JEDA,net=(s.omzet-s.biaya)*s.hari/7,sur=net-s.rt-s.cic,cov=aD>0?sur/aD:0,dsr=net>0?(aD+s.cic)/net*100:999;
+ const aMax=Math.min(sur/COV_OK,net*DSR_MAX/100-s.cic),pRaw=Math.max(0,aMax*HARI/(1+BUNGA/100)),plaf=Math.floor(pRaw/50000)*50000;
+ const pc=cov>=2?30:cov>=1.5?24:cov>=1.2?14:cov>=1?6:0,pd=dsr<=30?20:dsr<=40?16:dsr<=50?9:dsr<=60?3:0,
+  pk={baru:15,lancar:25,telat:10,macet:0}[s.rw],pl=s.lama>=24?10:s.lama>=12?8:s.lama>=6?5:2,pt={milik:5,keluarga:5,sewa:3}[s.tt],pv=(s.v1?4:0)+(s.v2?3:0)+(s.v3?3:0);
+ const score=pc+pd+pk+pl+pt+pv;
+ const v=(s.rw==='macet'||cov<COV_MIN||score<55)?'bad':(score>=75&&cov>=COV_OK&&dsr<=DSR_MAX&&s.v1&&s.lama>=6)?'ok':'warn',n=[];
+ if(s.rw==='macet')n.push(['bad','Pernah macet atau menunggak: sebaiknya tidak diberi pinjaman.']);
+ if(net<=0)n.push(['bad','Usaha belum menghasilkan keuntungan bersih.']);
+ else if(cov<COV_MIN)n.push(['bad',`Sisa penghasilan hanya ${fx(cov)}x angsuran harian, di bawah batas ${fx(COV_MIN)}x.`]);
+ else if(cov<COV_OK)n.push(['warn',`Cadangan ${fx(cov)}x, di bawah target ${fx(COV_OK)}x. Turunkan jumlah pinjaman.`]);
+ if(net>0&&dsr>DSR_MAX)n.push(['warn',`Beban cicilan ${Math.round(dsr)}% dari penghasilan bersih usaha, di atas batas aman 40%.`]);
+ if(!s.v1)n.push(['warn','Tempat usaha belum dikunjungi. Kunjungi dulu sebelum pencairan.']);
+ if(!s.v2)n.push(['warn','KTP dan KK belum lengkap.']);
+ if(!s.v3)n.push(['warn','Belum ada penjamin yang bisa dihubungi.']);
+ if(s.lama<6)n.push(['warn','Usaha baru berjalan kurang dari 6 bulan.']);
+ if(s.rw==='telat')n.push(['warn','Pernah telat membayar pinjaman sebelumnya.']);
+ if(s.P>pRaw+1)n.push(['warn',plaf>0?`Pinjaman melebihi plafon aman. Turunkan ke maksimal ${rp(plaf)}.`:'Dengan penghasilan saat ini belum ada plafon pinjaman yang aman.']);
+ if(v==='bad'&&!n.some(x=>x[0]==='bad'))n.push(['bad','Skor total di bawah 55.']);
+ if(!n.length)n.push(['ok','Semua indikator utama memenuhi syarat.']);
+ return{a,net,sur,cov,dsr,plaf:s.rw==='macet'?0:plaf,score,v,n}}
+function svyRender(){
+ const s=readS();renderKList();
+ if(!(s.P>0&&s.omzet>0)){$('kOut').innerHTML='<div class="card mut">Isi pinjaman diajukan dan omzet per hari buka untuk melihat penilaian.</div>';$('kSave').hidden=$('kLoan').hidden=true;lastAs=null;return}
+ const r=assess(s);lastS=s;lastAs=r;
+ const cs=r.cov>=COV_OK?'ok':r.cov>=COV_MIN?'warn':'bad',ds=r.dsr<=DSR_MAX?'ok':r.dsr<=50?'warn':'bad';
+ $('kOut').innerHTML=`<div class="card"><div class="lbl">Hasil penilaian</div>
+  <div class="row" style="border:0"><span class="big" style="font-size:28px;color:var(--ink)">${VL[r.v]}</span><span class="pill ${r.v}">Skor ${r.score}/100</span></div>
+  <div class="row"><span>Pinjaman maksimal yang disarankan</span><b>${r.plaf>0?rp(r.plaf):'Belum ada yang aman'}</b></div>
+  <div class="row"><span>Penghasilan bersih usaha per hari (rata-rata 7 hari)</span><b>${rp(r.net)}</b></div>
+  <div class="row"><span>Sisa setelah rumah tangga dan cicilan lain, per hari</span><b>${rp(r.sur)}</b></div>
+  <div class="row"><span>Angsuran tiap 7 hari yang diminta</span><b>${rp(r.a)}</b></div>
+  <div class="row"><span>Cadangan kemampuan bayar <span class="mut">(target ≥ ${fx(COV_OK)}x)</span></span><span class="pill ${cs}">${fx(r.cov)}x</span></div>
+  <div class="row"><span>Beban cicilan <span class="mut">(aman ≤ 40%)</span></span><span class="pill ${ds}">${r.net>0?Math.round(r.dsr)+'%':'—'}</span></div></div>
+  <div class="card"><h2>Catatan survei</h2>${r.n.map(x=>`<div class="row"><span><span class="dot ${x[0]}"></span>${x[1]}</span></div>`).join('')}
+  <details><summary>Cara penilaian</summary><p class="sub">Skor 100: kemampuan bayar 50 (cadangan 30 + beban cicilan 20), riwayat pinjaman 25, lama usaha 10, tempat tinggal 5, verifikasi 10.<br><b>Layak:</b> skor ≥ 75, cadangan ≥ ${fx(COV_OK)}x, beban cicilan ≤ ${DSR_MAX}%, usaha sudah dikunjungi, dan usaha berjalan minimal 6 bulan.<br><b>Layak bersyarat:</b> di antaranya; turunkan pinjaman atau lengkapi verifikasi.<br><b>Tidak layak:</b> cadangan &lt; ${fx(COV_MIN)}x, pernah macet, atau skor &lt; 55.<br>Angsuran tiap 7 hari dihitung setara per hari (dibagi 7) agar sebanding dengan penghasilan harian. Cadangan = sisa penghasilan per hari ÷ angsuran setara per hari. Beban cicilan = (angsuran setara per hari + cicilan lain) ÷ penghasilan bersih usaha. Plafon = angsuran terbesar yang masih memenuhi kedua batas (cadangan dan beban cicilan), dihitung kembali menjadi pinjaman dan dibulatkan ke bawah per Rp 50.000. Ini alat bantu; keputusan akhir tetap di pengurus.</p></details></div>`;
+ $('kSave').hidden=false;$('kLoan').hidden=r.v==='bad'}
+function renderKList(){$('kList').innerHTML=surveys.length?surveys.map(x=>`<div class="row" style="align-items:flex-start"><span data-k="${x.id}" style="cursor:pointer;flex:1"><b>${esc(x.s.nama||'Tanpa nama')}</b><br><span class="mut">${fd(new Date(x.t))} · ${rp(x.s.P)} · skor ${x.score}</span></span><span style="text-align:right"><span class="pill ${x.v}">${VL[x.v]}</span><br><button class="b r" data-del="${x.id}" style="width:auto;margin:6px 0 0;padding:4px 10px;font-size:13px">Hapus</button></span></div>`).join(''):'<p class="mut" style="margin:0">Belum ada survei tersimpan.</p>'}
+['kN','kU','kP','kL','kH','kO','kB','kR','kC','kRw','kTt','kV1','kV2','kV3'].forEach(i=>{$(i).oninput=svyRender;$(i).onchange=svyRender});
+$('kList').onclick=e=>{const d=e.target.closest('[data-del]');
+ if(d){if(confirm('Hapus survei ini?')){surveys=surveys.filter(x=>x.id!==d.dataset.del);saveS();renderKList()}return}
+ const k=e.target.closest('[data-k]');if(k){const x=surveys.find(y=>y.id===k.dataset.k);if(x)fillS(x.s)}};
+$('kSave').onclick=e=>{if(!lastAs)return;surveys.unshift({id:newLid(),t:Date.now(),s:lastS,v:lastAs.v,score:lastAs.score,plaf:lastAs.plaf});saveS();renderKList();const b=e.target,o=b.textContent;b.textContent='Tersimpan';setTimeout(()=>b.textContent=o,1400)};
+$('kLoan').onclick=()=>{if(!lastS)return;prefill={nama:lastS.nama,P:lastS.P};curId=null;mode='form';goTab('pin');renderPin();window.scrollTo(0,0)};
+$('kNew').onclick=()=>fillS(EMPTY);
+
+/* ===== pengaturan & tab ===== */
+function applyCfg(){$('hName').textContent=cfg.nama||'Koperasi Anda';$('cK').value=cfg.nama}
+$('cSave').onclick=e=>{cfg={nama:$('cK').value.trim()};S('kh_cfg',cfg);applyCfg();const b=e.target,o=b.textContent;b.textContent='Tersimpan';setTimeout(()=>b.textContent=o,1400)};
+function goTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));['pin','sim','svy','set'].forEach(k=>$('p_'+k).hidden=k!==t)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+function init(){cfg=G('kh_cfg',{nama:''});applyCfg();loans.forEach(fitPays);mode='list';renderPin();sim();svyRender()}
+boot();
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body></html>
